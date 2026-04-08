@@ -36,17 +36,6 @@ public class GeneratorFindComponentTool : Editor
         string datalistJson = JsonConvert.SerializeObject(objDataList);
         PlayerPrefs.SetString(GeneratorConfig.OBJDATALIST_KEY, datalistJson);
 
-        #region 输出解析结果(测试用)
-        // foreach (var item in objDataList)
-        // {
-        //     Debug.Log($"字段名称: {item.fieldName} 字段类型: {item.fieldType} 对象ID: {item.insID}");
-        // }
-        // foreach (var item in objFindPaathDic)
-        // {
-        //     Debug.Log($"查找路径: {item.Value}");
-        // }
-        #endregion
-        
         // 生成CS脚本
         string csContent = CreateCS(obj.name);
         Debug.Log("CsContent:\n" + csContent);
@@ -90,11 +79,10 @@ public class GeneratorFindComponentTool : Editor
                     objPath = parent.name + "/" + objPath;
                 }
                 objFindPaathDic.Add(obj.GetInstanceID(), objPath);
-                //objFindPaathDic[obj.GetInstanceID()] = objPath;// 存储对象ID和路径到字典中
             }
             PresWindowNodeData(trans.GetChild(i), WinName);
         }
-    }    
+    }
 
     public static string CreateCS(string name)
     {

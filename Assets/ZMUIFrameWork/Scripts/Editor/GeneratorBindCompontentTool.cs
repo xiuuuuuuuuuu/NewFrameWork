@@ -31,7 +31,14 @@ public class GeneratorBindCompontentTool : Editor
             Directory.CreateDirectory(GeneratorConfig.BindComponentGeneratorPath);
         }
         // 解析窗口节点数据
-        PresWindowNodeData(obj.transform, obj.name);
+        if(GeneratorConfig.ParseType == ParseType.Tag)
+        {
+            ParseWindowDateByTag(obj.transform, obj.name);
+        }
+        else
+        {
+            PresWindowNodeData(obj.transform, obj.name);
+        }
 
         // 存储字段名称
         string datalistJson = JsonConvert.SerializeObject(objDataList);
@@ -69,7 +76,23 @@ public class GeneratorBindCompontentTool : Editor
             PresWindowNodeData(trans.GetChild(i), WinName);
         } 
     }  
+    public static void ParseWindowDateByTag(Transform trans, string WinName)
+    {
+        // 遍历当前节点的所有子节点
+        for (int i = 0; i < trans.childCount; i++)
+        {
+            GameObject obj = trans.GetChild(i).gameObject;
+            string tagName = obj.tag;
+            if (GeneratorConfig.TAGArr.Contains(tagName))
+            {
+                string fieldName = obj.name; //获取字段昵称
+                string fieldType = tagName; //获取字段类型
 
+                objDataList.Add(new EditorObjectData { fieldName = fieldName, fieldType = fieldType, insID = obj.GetInstanceID() });
+            }
+            ParseWindowDateByTag(trans.GetChild(i), WinName);
+        } 
+    }
     public static string CreateCS(string name)
     {
         StringBuilder sb = new();

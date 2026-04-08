@@ -21,6 +21,7 @@ public class UIModule// : BaseManager<UIModule>
     }
     private Camera mUICamera;//UI摄像机
     private Transform mUIRoot;//UI根节点
+    private WindowConfig mWindowConfig;//窗口配置资源对象
 
     private Dictionary<string, WindowBase> allWindowDic = new();//存储所有窗口的字典
     private List<WindowBase> allWindowList = new();//存储所有窗口的列表
@@ -34,6 +35,12 @@ public class UIModule// : BaseManager<UIModule>
     {
         mUICamera = GameObject.Find("UICamera").GetComponent<Camera>();
         mUIRoot = GameObject.Find("UIRoot").transform;
+        mWindowConfig = Resources.Load<WindowConfig>("WindowConfig");
+        
+#if UNITY_EDITOR
+        mWindowConfig.GeneratorWindowConfig();
+#endif
+
     }
 
     #region  窗口管理
@@ -279,7 +286,7 @@ public class UIModule// : BaseManager<UIModule>
     private GameObject TempLoadWindow(string windowName)
     {
         //加载窗口预制体并克隆（实例化）出来并设置其父节点
-        GameObject windowPrefab = GameObject.Instantiate<GameObject>(Resources.Load<GameObject>($"Windows/{windowName}"),mUIRoot);
+        GameObject windowPrefab = GameObject.Instantiate<GameObject>(Resources.Load<GameObject>(mWindowConfig.GetWindowPrefabPath(windowName)),mUIRoot);
         //设置窗口预制体transform信息
         windowPrefab.transform.localPosition = Vector3.zero;
         windowPrefab.transform.localScale = Vector3.one;
@@ -293,7 +300,7 @@ public class UIModule// : BaseManager<UIModule>
 
     #region 堆栈系统
     /// <summary>
-    /// 进栈一个窗口（将窗口添加到堆栈中）
+    /// 压栈（将窗口添加到堆栈中）
     /// </summary>
     /// <param name="popCallback"></param>
     /// <typeparam name="T"></typeparam>
@@ -304,7 +311,7 @@ public class UIModule// : BaseManager<UIModule>
         mWindowStack.Enqueue(wndBase);
     }
     /// <summary>
-    /// 弹出堆栈中第一个窗口
+    /// 出栈（弹出堆栈中第一个窗口）
     /// </summary>
     public void StartPopFirstStackWindow()
     {
@@ -341,7 +348,7 @@ public class UIModule// : BaseManager<UIModule>
     /// 弹出堆栈弹窗
     /// </summary>
     /// <returns></returns>
-    public bool PopStackWindow()
+    private bool PopStackWindow()
     {
         if(mWindowStack.Count > 0)
         {
@@ -359,6 +366,9 @@ public class UIModule// : BaseManager<UIModule>
             return false;
         }
     }
+    /// <summary>
+    /// 清空堆栈
+    /// </summary>
     public void ClearStackWindows()
     {
         mWindowStack.Clear();

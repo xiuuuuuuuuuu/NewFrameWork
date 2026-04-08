@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 public class GeneratorWindowTool : Editor
 {
     private static Dictionary<string, string> methodDic = new();
-    [MenuItem("GameObject/生成Window脚本", false, 1)]
+    [MenuItem("GameObject/生成Window脚本", false, 0)]
     static void CreateFindComponentScripts()
     {
         GameObject obj = Selection.objects.First() as GameObject;// 获取当前选择的物体
@@ -59,53 +59,68 @@ public class GeneratorWindowTool : Editor
             sb.AppendLine("{");
         }
         // 生成类名
-        sb.AppendLine($"public class {name}:WindowBase");
-        sb.AppendLine("{");
-        sb.AppendLine();
-
-        // 生成字段
-        sb.AppendLine($"\tpublic {name}UIComponent uiCompt=new {name}UIComponent();");
-
-        // 生成声明周期函数 Awake
-        sb.AppendLine();
-        sb.AppendLine($"\t#region 声明周期函数");
-        sb.AppendLine($"\t//调用机制与Mono Awake一致");
-        sb.AppendLine("\tpublic override void OnAwake()");
+        sb.AppendLine($"\tpublic class {name}:WindowBase");
         sb.AppendLine("\t{");
-        sb.AppendLine($"\t\tuiCompt.InitComponent(this);");
-        sb.AppendLine("\t\tbase.OnAwake();");
-        sb.AppendLine("\t}");
+        sb.AppendLine("\t");
+        if (GeneratorConfig.GeneratorType == GeneratorType.Bind)
+        {
+            // 生成字段
+            sb.AppendLine($"\t\tpublic {name}DataComponent dataCompt;");
+        }
+        else
+        {
+            // 生成字段
+            sb.AppendLine($"\t\tpublic {name}UIComponent uiCompt=new {name}UIComponent();");
+        }
+    
+        // 生成声明周期函数 Awake
+        sb.AppendLine("\t");
+        sb.AppendLine($"\t\t#region 声明周期函数");
+        sb.AppendLine($"\t\t//调用机制与Mono Awake一致");
+        sb.AppendLine("\t\tpublic override void OnAwake()");
+        sb.AppendLine("\t\t{");
+        if (GeneratorConfig.GeneratorType == GeneratorType.Bind)
+        {
+            sb.AppendLine($"\t\t\tdataCompt = gameObject.GetComponent<{name}DataComponent>();");
+            sb.AppendLine($"\t\t\tdataCompt.InitComponent(this);");
+        }
+        else
+        {
+            sb.AppendLine($"\t\t\tuiCompt.InitComponent(this);");
+        }
+        sb.AppendLine("\t\t\tbase.OnAwake();");
+        sb.AppendLine("\t\t}");
 
         // OnShow
-        sb.AppendLine($"\t//物体显示时执行");
-        sb.AppendLine("\tpublic override void OnShow()");
-        sb.AppendLine("\t{");
-        sb.AppendLine("\t\tbase.OnShow();");
-        sb.AppendLine("\t}");
+        sb.AppendLine($"\t\t//物体显示时执行");
+        sb.AppendLine("\t\tpublic override void OnShow()");
+        sb.AppendLine("\t\t{");
+        sb.AppendLine("\t\t\tbase.OnShow();");
+        sb.AppendLine("\t\t}");
 
         // OnHide
-        sb.AppendLine($"\t//物体隐藏时执行");
-        sb.AppendLine("\tpublic override void OnHide()");
-        sb.AppendLine("\t{");
-        sb.AppendLine("\t\tbase.OnHide();");
-        sb.AppendLine("\t}");
+        sb.AppendLine($"\t\t//物体隐藏时执行");
+        sb.AppendLine("\t\tpublic override void OnHide()");
+        sb.AppendLine("\t\t{");
+        sb.AppendLine("\t\t\tbase.OnHide();");
+        sb.AppendLine("\t\t}");
 
         // OnDestroy
-        sb.AppendLine($"\t//物体销毁时执行");
-        sb.AppendLine("\tpublic override void OnDestroy()");
-        sb.AppendLine("\t{");
-        sb.AppendLine("\t\tbase.OnDestroy();");
-        sb.AppendLine("\t}");
+        sb.AppendLine($"\t\t//物体销毁时执行");
+        sb.AppendLine("\t\tpublic override void OnDestroy()");
+        sb.AppendLine("\t\t{");
+        sb.AppendLine("\t\t\tbase.OnDestroy();");
+        sb.AppendLine("\t\t}");
 
-        sb.AppendLine($"\t#endregion");
+        sb.AppendLine($"\t\t#endregion");
 
         // API Function
-        sb.AppendLine($"\t#region API Function");
-        sb.AppendLine($"\t//在这里编写对外提供的API函数，供外部调用，切记：表现层禁止编写任何业务逻辑代码");
-        sb.AppendLine($"\t#endregion");
+        sb.AppendLine($"\t\t#region API Function");
+        sb.AppendLine($"\t\t//在这里编写对外提供的API函数，供外部调用，切记：表现层禁止编写任何业务逻辑代码");
+        sb.AppendLine($"\t\t#endregion");
 
         // UI组件事件生成
-        sb.AppendLine($"\t#region UI组件事件");
+        sb.AppendLine($"\t\t#region UI组件事件");
         foreach (var item in objDataList)
         {
             string type = item.fieldType;
@@ -130,9 +145,12 @@ public class GeneratorWindowTool : Editor
             }
         }
 
-        sb.AppendLine($"\t#endregion");
-
-        sb.AppendLine("}");
+        sb.AppendLine($"\t\t#endregion");
+        sb.AppendLine("\t}");
+        if (!string.IsNullOrEmpty(nameSpaceName))
+        {
+            sb.AppendLine("}");
+        }
         return sb.ToString();
     }
     /// <summary>
@@ -145,24 +163,24 @@ public class GeneratorWindowTool : Editor
     public static void CreateMethod(StringBuilder sb, ref Dictionary<string, string> methodDic, string methodName, string param = "")
     {
         // 声明UI组件事件
-        sb.AppendLine($"\tpublic void {methodName}({param})");
-        sb.AppendLine("\t{");
+        sb.AppendLine($"\t\tpublic void {methodName}({param})");
+        sb.AppendLine("\t\t{");
         sb.AppendLine("\t\t");
 
         // 针对关闭按钮的特殊逻辑：自动生成关闭窗口代码
         if (methodName == "OnCloseButtonClick")
         {
-            sb.AppendLine("\t\tHideWindow();");
+            sb.AppendLine("\t\t\tHideWindow();");
         }
 
-        sb.AppendLine("\t}");
+        sb.AppendLine("\t\t}");
 
         // 存储UI组件事件 提供给后续新增代码使用
         StringBuilder builder = new StringBuilder();
-        builder.AppendLine($"\tpublic void {methodName}({param})");
-        builder.AppendLine("\t{");
+        builder.AppendLine($"\t\tpublic void {methodName}({param})");
+        builder.AppendLine("\t\t{");
         builder.AppendLine("\t\t");
-        builder.AppendLine("\t}");
+        builder.AppendLine("\t\t}");
         methodDic.Add(methodName, builder.ToString());
     }
 }

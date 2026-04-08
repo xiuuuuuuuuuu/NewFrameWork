@@ -650,6 +650,7 @@ GameObject:
   - component: {fileID: 7980566172023725700}
   - component: {fileID: 8253372225230480247}
   - component: {fileID: 7534025425736303262}
+  - component: {fileID: 7387251475479633488}
   m_Layer: 5
   m_Name: TestWindow
   m_TagString: Untagged
@@ -741,6 +742,24 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &7387251475479633488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4418224308103592713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d513fe8d77b504b80cf1e0aeef9520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CloseButton: {fileID: 4106705349906350946}
+  ttstImage: {fileID: 5915686864864812844}
+  textText: {fileID: 5195401854751456177}
+  toggleToggle: {fileID: 4996542428243153751}
+  inputfieldInputField: {fileID: 8238738931808886312}
+  SureButton: {fileID: 2680277785213234085}
 --- !u!1 &5145247309516358932
 GameObject:
   m_ObjectHideFlags: 0

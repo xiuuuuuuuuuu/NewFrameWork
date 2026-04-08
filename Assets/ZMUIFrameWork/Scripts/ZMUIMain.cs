@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ZMUIFrameWork;
 
 public class ZMUIMain : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class ZMUIMain : MonoBehaviour
         //logicWindow1.Test2();
         // LogicWindow logicWindow2 = UIModule.Instance.GetWindow<LogicWindow>();
         // logicWindow2.Test2();
+        MainWindow mainWindow = UIModule.Instance.PopupWindow<MainWindow>();
 
         #region 测试堆栈系统
         // UIModule.Instance.PushWindowToStack<TestAWindow>();
@@ -33,7 +35,7 @@ public class ZMUIMain : MonoBehaviour
             //UIModule.Instance.PopupWindow<TestBWindow>();
             
             // 测试自动化生成工具生成的窗口
-            UIModule.Instance.PopupWindow<TestWindow>();
+            //UIModule.Instance.PopupWindow<TestWindow>();
             
         }
         if (Input.GetKeyDown(KeyCode.W))
@@ -41,7 +43,7 @@ public class ZMUIMain : MonoBehaviour
             //UIModule.Instance.DestroyWindow<LogicWindow>();
             //UIModule.Instance.DestroyAllWindow();
             //UIModule.Instance.PopupWindow<TestAWindow>();
-            UIModule.Instance.HideWindow<TestWindow>();
+            //UIModule.Instance.HideWindow<TestWindow>();
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
