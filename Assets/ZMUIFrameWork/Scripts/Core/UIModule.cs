@@ -294,6 +294,36 @@ public class UIModule// : BaseManager<UIModule>
         windowPrefab.name = windowName;
         return windowPrefab;
     }
+    // 预加载，不调用生命周期
+    public void PreLoadWindow<T>() where T : WindowBase, new()
+    {
+        System.Type windowType = typeof(T);
+        string windowName = windowType.Name;
+        T windowBase = new T();
+        // 克隆界面，初始化界面信息
+        // 1.生成对应的窗口预制体
+        GameObject newWindow = TempLoadWindow(windowName);
+        // 2.初始化出对应的窗口类
+        if (newWindow != null)
+        {
+            windowBase.gameObject = newWindow;
+            windowBase.transform = newWindow.transform;
+            windowBase.Canvas = newWindow.GetComponent<Canvas>();
+            windowBase.Canvas.worldCamera = mUICamera;
+            //windowBase.transform.SetAsLastSibling();
+            windowBase.Name = newWindow.name;
+            windowBase.OnAwake();
+            windowBase.SetVisible(false);
+            RectTransform rectTransform = newWindow.GetComponent<RectTransform>();
+            rectTransform.anchorMax = Vector2.one;//锚点最大值
+            rectTransform.offsetMax = Vector2.zero;//相对于锚点最大点的偏移量
+            rectTransform.offsetMin = Vector2.zero;//相对于锚点最小点的
+            allWindowDic.Add(windowName, windowBase);
+            allWindowList.Add(windowBase);
+        }
+        Debug.Log($"预加载{windowName}窗口");
+
+    }
     #endregion
     
     #endregion

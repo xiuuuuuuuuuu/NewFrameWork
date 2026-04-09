@@ -20,6 +20,7 @@ namespace ZMUIFrameWork
 		{
 			dataCompt = gameObject.GetComponent<MainWindowDataComponent>();
 			dataCompt.InitComponent(this);
+			mDisAbleAnim = true;//主窗口禁用动画
 			base.OnAwake();
 			Debug.Log("MainWindow OnAwake");
 		}
@@ -28,10 +29,12 @@ namespace ZMUIFrameWork
 		{
 			base.OnShow();
 			Debug.Log("MainWindow OnShow");
-			UIModule.Instance.PushWindowToStack<LogicWindow>();
-			UIModule.Instance.PushWindowToStack<TestWindow>();
+			//UIModule.Instance.PushWindowToStack<LogicWindow>();
+			//UIModule.Instance.PushWindowToStack<TestWindow>();
 
-			UIModule.Instance.StartPopFirstStackWindow();
+			//UIModule.Instance.StartPopFirstStackWindow();
+
+			UIModule.Instance.PreLoadWindow<LogicWindow>();
 		}
 		//物体隐藏时执行
 		public override void OnHide()

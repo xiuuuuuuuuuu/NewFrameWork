@@ -531,6 +531,7 @@ GameObject:
   - component: {fileID: 1332690353513038959}
   - component: {fileID: 5573748159062905172}
   - component: {fileID: 1766633153015532486}
+  - component: {fileID: -4854742128751907636}
   m_Layer: 5
   m_Name: LogicWindow
   m_TagString: Untagged
@@ -581,7 +582,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &1332690353513038959
 MonoBehaviour:
@@ -639,6 +640,18 @@ MonoBehaviour:
   LogicButton: {fileID: 4176815753767439663}
   ImageImage: {fileID: 1017445212738154088}
   CloseButton: {fileID: 2788301892685365241}
+--- !u!225 &-4854742128751907636
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6976620117567606513}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &7233268803175866768
 GameObject:
   m_ObjectHideFlags: 0

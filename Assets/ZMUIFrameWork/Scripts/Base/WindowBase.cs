@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -9,13 +10,16 @@ public class WindowBase : WindowBehaviour
     private List<Button> mAllButtonList = new();//所有Button列表
     private List<Toggle> mAllToggleList = new();//所有Toggle列表
     private List<InputField> mAllInputList = new();//所有输入框列表
-
+    
+    private CanvasGroup mCanvasGroup;
     private CanvasGroup mUIMask;
     protected Transform mUIContent;
+    protected bool mDisAbleAnim = false;//是否禁用动画
 
     // 初始化基类组件
     private void InitBaseComponent()
     {
+        mCanvasGroup = transform.GetComponent<CanvasGroup>();
         mUIMask = transform.Find("UIMask").GetComponent<CanvasGroup>();
         mUIContent = transform.Find("UIContent").transform;
     }
@@ -29,6 +33,7 @@ public class WindowBase : WindowBehaviour
     public override void OnShow()
     {
         base.OnShow();
+        ShowAnimation();
     }
     public override void OnUpdate()
     {
@@ -50,13 +55,47 @@ public class WindowBase : WindowBehaviour
     }
     #endregion
 
+    #region 动画管理
+    public void ShowAnimation()
+    {
+        // 基础窗口不需要动画
+        if (Canvas.sortingOrder > 90 && mDisAbleAnim == false)
+        {
+            // Mask动画
+            // mUIMask.alpha = 0;
+            // mUIMask.DOFade(1, 0.2f);
+            // 缩放动画
+            mUIContent.localScale = Vector3.one * 0.8f;
+            mUIContent.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
+        }
+    }
+    public void HideAnimation()
+    {
+        if (Canvas.sortingOrder > 90 && mDisAbleAnim == false)
+        {
+            mUIContent.DOScale(Vector3.one * 1.1f,0.2f).SetEase(Ease.OutBack).OnComplete(() =>
+            {
+                UIModule.Instance.HideWindow(Name);
+            });
+        }
+        else
+        {
+            UIModule.Instance.HideWindow(Name);
+        }
+        
+    }
+    #endregion
+    
     public void HideWindow()
     {
-        UIModule.Instance.HideWindow(Name);
+        HideAnimation();
+        // UIModule.Instance.HideWindow(Name);
     }
     public override void SetVisible(bool isVisible)
     {
-        gameObject.SetActive(isVisible);//临时代码
+        // gameObject.SetActive(isVisible);//临时代码
+        mCanvasGroup.alpha = isVisible ? 1 : 0;
+        mCanvasGroup.blocksRaycasts = isVisible;
         Visible = isVisible;
     }
 

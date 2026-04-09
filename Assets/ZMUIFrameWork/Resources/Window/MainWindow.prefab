@@ -871,6 +871,7 @@ GameObject:
   - component: {fileID: 5143616440689022202}
   - component: {fileID: 2970959035124409081}
   - component: {fileID: 2595338488909378616}
+  - component: {fileID: -4736173389487895282}
   m_Layer: 5
   m_Name: MainWindow
   m_TagString: Untagged
@@ -980,6 +981,18 @@ MonoBehaviour:
   HelloText: {fileID: 6062870613978747630}
   SoundSlider: {fileID: 6072242575489861278}
   IsOpenSoundToggle: {fileID: 8206389461971089273}
+--- !u!225 &-4736173389487895282
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5584758423921633758}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &6286480441371373975
 GameObject:
   m_ObjectHideFlags: 0
